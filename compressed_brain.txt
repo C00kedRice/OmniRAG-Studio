@@ -1,0 +1,254 @@
+```json
+{
+  "book_structure": {
+    "prerequisites": "Minimal mathematical or technical experience",
+    "chapters": [
+      {
+        "id": 1,
+        "title": "What Computers Do",
+        "focus": "Complexity introduction",
+        "status": "Fundamental"
+      },
+      {
+        "id": [2, 3],
+        "focus": "Hardware construction and instruction execution",
+        "technical_level": "Highest",
+        "key_sections": ["2.1", "3.1", "3.3"]
+      },
+      {
+        "id": 4,
+        "title": "Theoretical Computers",
+        "concepts": ["Computational universality", "Speed and memory constraints", "Problem-solving limitations"],
+        "key_section": "4.1"
+      },
+      {
+        "id": 5,
+        "focus": "Real computers",
+        "themes": ["History", "Social impact", "Practical vs. model differences"]
+      },
+      {
+        "id": 6,
+        "title": "Programming basics",
+        "concepts": ["Variables", "Loops", "Decisions"]
+      },
+      {
+        "id": 7,
+        "focus": "Large/complex program methodology"
+      },
+      {
+        "id": 8,
+        "focus": "Programming languages"
+      },
+      {
+        "id": 9,
+        "focus": "Applications survey"
+      },
+      {
+        "id": [10, 11, 12],
+        "focus": "Three important computing applications"
+      }
+    ]
+  }
+}
+```
+
+```json
+{
+  "book": {
+    "title": "The Most Complex Machine",
+    "subjects": [
+      "computer graphics",
+      "parallel and distributed processing",
+      "artificial intelligence"
+    ]
+  },
+  "author": {
+    "name": "David Eck",
+    "department": "Department of Mathematics",
+    "email": "eck@hws.edu"
+  },
+  "software_suite": {
+    "platform": {
+      "current": "Macintosh",
+      "development": "Windows"
+    },
+    "distribution": {
+      "cost": "free",
+      "usage_rights": [
+        "personal use",
+        "private use",
+        "courses adopting textbook"
+      ],
+      "prohibited": "non-adopting courses",
+      "sources": [
+        "Internet",
+        "FTP sites",
+        "bulletin boards",
+        "World Wide Web"
+      ],
+      "url": "http://math.hws.edu/TMCM.html"
+    },
+    "programs": [
+      {
+        "name": "xLogicCircuits",
+        "function": "simulated circuits (AND, OR, NOT gates)",
+        "chapter_link": 2
+      },
+      {
+        "name": "xComputer",
+        "function": "model computer implementation",
+        "chapter_link": 3
+      },
+      {
+        "name": "xTuringMachine",
+        "function": "Turing Machine rule tables and computation",
+        "chapter_link": 4
+      },
+      {
+        "name": "xTurtle",
+        "function": "programming language environment",
+        "chapter_link": [6, 7, 10]
+      },
+      {
+        "name": "xSortLab",
+        "function": "sorting algorithm experiments",
+        "chapter_link": 9
+      },
+      {
+        "name": "xModels2D",
+        "function": "2D geometric modeling and animation",
+        "chapter_link": 11
+      },
+      {
+        "name": "xModels3D",
+        "function": "3D geometric modeling and animation",
+        "chapter_link": 11
+      }
+    ],
+    "supplementary_materials": "lab worksheets"
+  }
+}
+```
+
+```json
+{
+  "institution": {
+    "name": "Hobart and William Smith Colleges",
+    "department": "Computer Science",
+    "location": "Geneva, NY 14456"
+  },
+  "book_structure": {
+    "hierarchy": "Chapters > Numbered Sections > Subsections",
+    "notation_examples": {
+      "subsection": "3.2.4 (Chapter 3, Section 2, Subsection 4)",
+      "internal_section": "Section 2 (Current Chapter)",
+      "figure": "Figure 3.7 (Chapter 3, Figure 7)"
+    },
+    "supplementary_material": {
+      "bibliography": "Annotated, end of book",
+      "citation_format": "[Author, page number]",
+      "chapter_questions": "Thought-provoking, non-straightforward",
+      "answers": "Last section of book"
+    }
+  },
+  "personnel": {
+    "reviewers": [
+      "Kevin Mitchell",
+      "Richard Palais"
+    ],
+    "copyeditor": "Seth Maislin",
+    "publisher_staff": [
+      "Joni McDonald",
+      "Alexandra Benis",
+      "Klaus Peters"
+    ],
+    "publisher": "A K Peters Ltd"
+  }
+}
+```
+
+```json
+{
+  "subject": "Computers",
+  "action": "Computing",
+  "definitions": {
+    "computation": "mechanical manipulation of symbols"
+  },
+  "attributes_of_computation": [
+    "mechanical",
+    "rule-governed",
+    "non-creative",
+    "precise",
+    "repetitive"
+  ],
+  "components_of_process": {
+    "symbols": "numbers",
+    "rules": "arithmetic",
+    "data_types": [
+      "basic facts (sums/products)",
+      "procedures (algorithms)"
+    ]
+  },
+  "human_interaction": {
+    "limitations": [
+      "prone to error",
+      "perceived as boring"
+    ],
+    "requirements": [
+      "memorization of rules",
+      "correct application of procedures"
+    ]
+  }
+}
+```
+
+{
+  "subject": "Computation",
+  "entities": {
+    "computers": {
+      "attributes": ["error-free", "rule-following", "meaning-independent"],
+      "actions": ["manipulate symbols", "apply mechanical rules"]
+    },
+    "people": {
+      "attributes": ["meaning-oriented"],
+      "limitations": ["difficulty ignoring context", "prone to error"]
+    },
+    "symbols": {
+      "definition": "meaningless units representing external concepts",
+      "types": ["numbers", "words"]
+    },
+    "rules": {
+      "nature": ["definite", "mechanical", "simple"]
+    }
+  },
+  "facts": [
+    "Computation is inherently meaningless",
+    "External context is irrelevant to the process of computation",
+    "Computation involves the manipulation of symbols according to rules",
+    "Word processing is a form of computation",
+    "Computers perform symbol manipulation more accurately than humans"
+  ],
+  "relationships": [
+    {
+      "source": "Computation",
+      "action": "manipulates",
+      "target": "Symbols"
+    },
+    {
+      "source": "Rules",
+      "action": "govern",
+      "target": "Computation"
+    },
+    {
+      "source": "Symbols",
+      "action": "stand in for",
+      "target": "External meaning"
+    }
+  ],
+  "examples": [
+    "Arithmetic (multiplying 16 by 127)",
+    "Counting words in a book",
+    "Checking words against a dictionary"
+  ]
+}
+

@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+chroma_db/
+chroma_db_compressed/
+chroma_enterprise_v4/
+.phoenix_traces/
