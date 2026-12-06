@@ -78,14 +78,38 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- 2. API KEYS & CLEAN VAULT SETUP ---
+import google.generativeai as genai
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(override=True)
 
-os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY", "")
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY", "")
-os.environ["COHERE_API_KEY"] = os.getenv("COHERE_API_KEY", "")
-groq_client = GroqClient(api_key=os.environ["GROQ_API_KEY"])
+GOOGLE_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
+GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
+COHERE_KEY = os.getenv("COHERE_API_KEY", "").strip()
 
+with st.sidebar.expander("🔑 API Keys & 1-Click Get Key Links", expanded=not bool(GOOGLE_KEY and GROQ_KEY)):
+    st.markdown(
+        "**Click below to create your free keys:**\n"
+        "- [1. Get Google Gemini Key](https://aistudio.google.com/app/apikey)\n"
+        "- [2. Get Groq API Key](https://console.groq.com/keys)\n"
+        "- [3. Get Cohere API Key](https://dashboard.cohere.com/api-keys)"
+    )
+    in_google = st.text_input("Google API Key", value=GOOGLE_KEY, type="password")
+    in_groq = st.text_input("Groq API Key", value=GROQ_KEY, type="password")
+    in_cohere = st.text_input("Cohere API Key", value=COHERE_KEY, type="password")
+    if st.button("💾 Save & Activate Keys", use_container_width=True):
+        with open(".env", "w") as f:
+            f.write(f"GOOGLE_API_KEY={in_google.strip()}\nGROQ_API_KEY={in_groq.strip()}\nCOHERE_API_KEY={in_cohere.strip()}\n")
+        st.success("Keys saved! Reloading...")
+        st.rerun()
+
+os.environ["GOOGLE_API_KEY"] = in_google.strip()
+os.environ["GROQ_API_KEY"] = in_groq.strip()
+os.environ["COHERE_API_KEY"] = in_cohere.strip()
+
+if os.environ["GOOGLE_API_KEY"]:
+    genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
+
+groq_client = GroqClient(api_key=os.environ["GROQ_API_KEY"]) if os.environ["GROQ_API_KEY"] else None
 VAULT_PATH = "./chroma_enterprise_v4"
 COLLECTION_NAME = "universal_pinpoint_vault"
 
