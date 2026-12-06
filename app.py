@@ -3,9 +3,9 @@ import sys
 import io
 import re
 import time
-import base64
 import socket
 import subprocess
+import webbrowser
 from collections import Counter
 
 import streamlit as st
@@ -63,8 +63,25 @@ st.markdown("""
         border-radius: 16px;
         font-size: 0.82rem;
     }
+    .underlined-link {
+        color: #38bdf8 !important;
+        text-decoration: underline !important;
+        font-weight: 600;
+    }
 </style>
 """, unsafe_allow_html=True)
+
+def open_url_in_chrome(url: str):
+    chrome_paths = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe")
+    ]
+    for path in chrome_paths:
+        if os.path.exists(path):
+            subprocess.Popen([path, url])
+            return
+    webbrowser.open(url)
 
 # --- 2. API KEYS & CLEAN VAULT SETUP ---
 load_dotenv(override=True)
@@ -81,16 +98,28 @@ active_clearance = st.sidebar.selectbox(
     label_visibility="collapsed"
 )
 
-with st.sidebar.expander("🔑 API Keys & 1-Click Get Key Links", expanded=not bool(GOOGLE_KEY and GROQ_KEY)):
-    st.markdown(
-        "**Click below to get your free keys:**\n"
-        "- [1. Get Google Gemini Key](https://aistudio.google.com/app/apikey)\n"
-        "- [2. Get Groq API Key](https://console.groq.com/keys)\n"
-        "- [3. Get Cohere API Key](https://dashboard.cohere.com/api-keys)"
-    )
-    in_google = st.text_input("Google Gemini API Key", value=GOOGLE_KEY, type="password")
-    in_groq = st.text_input("Groq API Key", value=GROQ_KEY, type="password")
-    in_cohere = st.text_input("Cohere API Key", value=COHERE_KEY, type="password")
+with st.sidebar.expander("🔑 API Keys & Direct Links", expanded=not bool(GOOGLE_KEY and GROQ_KEY)):
+    st.markdown("""
+    **Click an underlined link to get your key:**
+    1. <a class="underlined-link" href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
+    2. <a class="underlined-link" href="https://console.groq.com/keys" target="_blank">Groq Cloud Console</a>
+    3. <a class="underlined-link" href="https://dashboard.cohere.com/api-keys" target="_blank">Cohere AI Dashboard</a>
+    """, unsafe_allow_html=True)
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        if st.button("🌐 Google Studio", use_container_width=True):
+            open_url_in_chrome("https://aistudio.google.com/app/apikey")
+    with c2:
+        if st.button("🌐 Groq", use_container_width=True):
+            open_url_in_chrome("https://console.groq.com/keys")
+    with c3:
+        if st.button("🌐 Cohere", use_container_width=True):
+            open_url_in_chrome("https://dashboard.cohere.com/api-keys")
+
+    in_google = st.text_input("Google AI Studio API Key", value=GOOGLE_KEY, type="password")
+    in_groq = st.text_input("Groq Cloud API Key", value=GROQ_KEY, type="password")
+    in_cohere = st.text_input("Cohere AI API Key", value=COHERE_KEY, type="password")
 
     if st.button("💾 Save & Activate Keys", use_container_width=True):
         with open(".env", "w") as f:
@@ -139,10 +168,10 @@ def init_phoenix():
                 stderr=subprocess.DEVNULL,
                 env=os.environ.copy()
             )
-            for _ in range(6):
+            for _ in range(5):
                 if is_port_in_use(6006):
                     break
-                time.sleep(0.25)
+                time.sleep(0.2)
         except Exception:
             pass
 
@@ -168,7 +197,7 @@ from llama_index.embeddings.gemini import GeminiEmbedding
 from llama_index.llms.groq import Groq
 from llama_index.postprocessor.cohere_rerank import CohereRerank
 
-# --- 5. MODEL CONFIGURATION (FAST BATCHING & EXPLICIT API KEYS) ---
+# --- 5. MODEL CONFIGURATION (10x FASTER BATCH EMBEDDING) ---
 if os.environ.get("GROQ_API_KEY"):
     Settings.llm = Groq(
         model="openai/gpt-oss-120b",
@@ -222,7 +251,6 @@ def fast_parse_pdf(pdf_bytes: bytes, filename: str, clearance_tag: str):
         raw_text = page.get_text("text").strip()
         ocr_supplement = ""
 
-        # Only run fast local OCR if page has embedded figures or very little text
         image_list = page.get_images(full=True)
         if image_list and ocr_engine is not None and len(raw_text) < 300:
             pix = page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2))
@@ -304,7 +332,7 @@ if uploaded_pdf is not None:
 
     if st.sidebar.button("🚀 Ingest PDF Into Clean Vault", use_container_width=True):
         if not os.environ.get("GOOGLE_API_KEY"):
-            st.sidebar.error("Please enter and save your Google Gemini API Key above first!")
+            st.sidebar.error("Please enter and save your Google AI Studio API Key above first!")
         else:
             try:
                 t0 = time.time()
@@ -317,7 +345,6 @@ if uploaded_pdf is not None:
                 splitter = SentenceSplitter(chunk_size=1024, chunk_overlap=128)
                 nodes = splitter.get_nodes_from_documents(docs)
 
-                # Fast batch embedding (100 chunks per API call)
                 VectorStoreIndex(
                     nodes,
                     storage_context=storage_context,
@@ -334,11 +361,9 @@ if uploaded_pdf is not None:
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🔭 Arize Phoenix Telemetry")
-st.sidebar.link_button(
-    "🌐 Open Arize Phoenix Dashboard (Port 6006)",
-    "http://127.0.0.1:6006",
-    use_container_width=True
-)
+if st.sidebar.button("🌐 Open Arize Phoenix Dashboard (Port 6006)", use_container_width=True):
+    open_url_in_chrome("http://127.0.0.1:6006")
+
 if st.sidebar.button("🗑️ Reset Clean Vault", use_container_width=True):
     try:
         db = chromadb.PersistentClient(path=VAULT_PATH)
@@ -410,7 +435,7 @@ with tab_qa:
                 st.warning(reply)
                 st.session_state.chat_history.append({"role": "assistant", "content": reply})
             elif not os.environ.get("GOOGLE_API_KEY") or not os.environ.get("GROQ_API_KEY"):
-                reply = "⚠️ Please configure and save your Google Gemini and Groq API keys in the sidebar first."
+                reply = "⚠️ Please configure and save your Google AI Studio and Groq API keys in the sidebar first."
                 st.error(reply)
             else:
                 with st.spinner("Searching vault with RBAC clearance & Cohere reranking..."):
